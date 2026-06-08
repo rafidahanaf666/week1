@@ -25,6 +25,10 @@ def test_add_with_negatives() -> None:
     assert add(-5, -6) == -11
 
 
+def test_add_large_numbers() -> None:
+    assert add(10**9, 10**9) == 2 * 10**9
+
+
 # -------------------------
 # is_even
 # -------------------------
@@ -39,6 +43,8 @@ def test_add_with_negatives() -> None:
         (7, False),
         (-4, True),
         (-3, False),
+        (100, True),
+        (999, False),
     ],
 )
 def test_is_even(n: int, expected: bool) -> None:
@@ -56,6 +62,10 @@ def test_linear_search_found_middle() -> None:
 
 def test_linear_search_found_first() -> None:
     assert linear_search([99, 1, 2], 99) == 0
+
+
+def test_linear_search_found_last() -> None:
+    assert linear_search([1, 2, 99], 99) == 2
 
 
 def test_linear_search_not_found() -> None:
@@ -76,6 +86,14 @@ def test_linear_search_non_int_types() -> None:
     assert linear_search(["a", "b", "c"], "z") is None
 
 
+def test_linear_search_single_element_match() -> None:
+    assert linear_search([42], 42) == 0
+
+
+def test_linear_search_single_element_no_match() -> None:
+    assert linear_search([42], 0) is None
+
+
 # -------------------------
 # count_occurrences
 # -------------------------
@@ -93,6 +111,10 @@ def test_count_occurrences_not_present() -> None:
     assert count_occurrences([1, 2, 3], 9) == 0
 
 
+def test_count_occurrences_all_match() -> None:
+    assert count_occurrences([3, 3, 3], 3) == 3
+
+
 def test_count_occurrences_strings() -> None:
     assert count_occurrences(["a", "b", "a", "a"], "a") == 3
 
@@ -100,6 +122,15 @@ def test_count_occurrences_strings() -> None:
 def test_count_occurrences_generator() -> None:
     gen = (x % 3 for x in range(10))  # 0,1,2,0,1,2,0,1,2,0
     assert count_occurrences(gen, 0) == 4
+
+
+def test_count_occurrences_tuple() -> None:
+    assert count_occurrences((1, 2, 1, 1), 1) == 3
+
+
+def test_count_occurrences_single_element() -> None:
+    assert count_occurrences([7], 7) == 1
+    assert count_occurrences([7], 0) == 0
 
 
 # -------------------------
@@ -122,3 +153,23 @@ def test_last_index_empty() -> None:
 def test_last_index_duplicates_returns_last() -> None:
     assert last_index([1, 2, 2, 2, 3], 2) == 3
     assert last_index([5, 5, 5], 5) == 2
+
+
+def test_last_index_first_element() -> None:
+    assert last_index([9, 1, 2, 3], 9) == 0
+
+
+def test_last_index_last_element() -> None:
+    assert last_index([1, 2, 3, 9], 9) == 3
+
+
+def test_last_index_single_element_match() -> None:
+    assert last_index([42], 42) == 0
+
+
+def test_last_index_single_element_no_match() -> None:
+    assert last_index([42], 0) is None
+
+
+def test_last_index_strings() -> None:
+    assert last_index(["x", "y", "x", "z"], "x") == 2
